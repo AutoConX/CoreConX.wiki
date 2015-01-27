@@ -1,10 +1,10 @@
-CoreConX supports simple translations. You set a translator for CoreConX to use, and it exposes a public method called `_()` that shortcuts your translation calls.
+CoreConX supports simple translations. You set a translator for CoreConX to use, and it exposes a public method called `_()` that aliases your translation calls.
 
 ## The `translator` Property
 
 > Getter and setter for your translator component path
 
-Setter takes a string which is the component path to your translator CFC. Your translator CFC must expose a `translate()` method which the `_()` method shortcuts.
+Setter takes a string which is the component path to your translator CFC. Your translator CFC must expose a `translate()` method which the `_()` method aliases.
 
 **Example:**
 
@@ -18,7 +18,7 @@ Setter takes a string which is the component path to your translator CFC. Your t
 
 ## The `_()` Method
 
-> Shortcut for the `translate()` method in your translator
+> Alias for the `translate()` method in your translator
 
 Allows three arguments:
   * string locale = ''
@@ -44,5 +44,17 @@ If no translator has been provided, the method will fake a translation by return
 
     writeOutput( coreconx._( 'en_US', 'greeting', 'Hello' ) ); // "hello"
     writeOutput( coreconx._( 'es_MX', 'greeting', 'Hello' ) ); // "hola"
+</cfscript>
+```
+
+
+## The `_()` Shortcut Method
+
+If you use the CoreConX framework to extend your Application.cfc, you get the `_()` shortcutted for you. This means you can use it without prefixing `coreconx` before each call.
+
+```cfml
+<cfscript>
+    writeOutput( _( 'en_US', 'greeting', 'Hello' ) ); // "hello"
+    writeOutput( _( 'es_MX', 'greeting', 'Hello' ) ); // "hola"
 </cfscript>
 ```
