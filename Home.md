@@ -8,5 +8,6 @@ Feel free to check out the code, read the tests and browse the example site. You
 
 1. [Using the Framework](/AutoConX/CoreConX/wiki/Using-the-Framework)
 2. [Translations](/AutoConX/CoreConX/wiki/Translations)
+3. [Authentication](/AutoConX/CoreConX/wiki/Authentication)
 
 Feel free to leave questions or comments or even to add you own documentation to the project.
