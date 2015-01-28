@@ -21,3 +21,30 @@ component extends='coreconx.framework' {
 ```
 
 Extending the framework has the added benefit of exposing several useful shortcut methods that you can use without calling the CoreConX CFC directly. These methods are documented in their respective sections of the Wiki.
+
+
+## Configuring CoreConX
+
+CoreConX offers getters and setters for its various functionality, but you can also call a single method to configure everything in one fell swoop. This is the `configure()` method.
+
+It takes one argument:
+  * struct configuration = {}
+
+You can run this method on the CFC:
+```cfml
+<cfscript>
+    coreconx.configure({
+        translator = 'com.translator'
+    });
+</cfscript>
+````
+
+You can also use it in your Application.cfc:
+```cfml
+component extends='coreconx.framework' {
+    this.name = 'your-application-name';
+    configure({
+        translator = 'com.translator'
+    });
+}
+```
