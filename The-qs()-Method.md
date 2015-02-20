@@ -1,0 +1,16 @@
+To make the management of query strings easier, we added the `qs()` method. This method allows us to pass in a structure of updates we need to make to our URL. The method will then normalize the order and appearance of URL keys and update or add any values that we've sent to it. Optionally, you can also pass a structure to run the updates against if you don't want to use the URL scope.
+
+Allows two arguments:
+  * struct update -- the structure of query string updates you're making
+  * struct URLStruct -- the struct to update against (default: URL scope structure)
+
+**Example:**
+
+```cfml
+<cfscript>
+    writeOutput( qs({ page = 3 }) ); // ?page=3
+    url.count = 10;
+    url.page = 2;
+    writeOutput( qs({ page = 3 }) ); // ?count=10&amp;page=3
+</cfscript>
+```
